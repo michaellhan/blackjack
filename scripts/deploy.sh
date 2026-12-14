@@ -8,7 +8,8 @@ git -C "$HERE" diff --quiet HEAD || { echo "Commit your changes first; not deplo
 node "$HERE/scripts/test-strategy.mjs" >/dev/null || { echo "Strategy tests failed; not deploying."; exit 1; }
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
-gh repo clone michaellhan/michaellhan.github.io "$WORK/site" -- -q --depth 1
+git clone -q --depth 1 --filter=blob:none --sparse https://github.com/michaellhan/michaellhan.github.io.git "$WORK/site"
+git -C "$WORK/site" sparse-checkout set --no-cone /blackjack/
 rm -rf "$WORK/site/blackjack"
 mkdir -p "$WORK/site/blackjack"
 cp -R "$HERE/css" "$HERE/js" "$WORK/site/blackjack/"
