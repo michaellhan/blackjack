@@ -25,4 +25,5 @@ else
   git push -q origin main
   echo "Deployed. GitHub Pages will update https://www.michael-han.com/blackjack/ in about a minute."
 fi
-git -C "$HERE" push -q && echo "Pushed → $(git -C "$HERE" remote get-url origin)"
+# Deploy worktrees can have a different local branch name while tracking origin/main.
+git -C "$HERE" push -q origin HEAD:main && echo "Pushed → $(git -C "$HERE" remote get-url origin)"
